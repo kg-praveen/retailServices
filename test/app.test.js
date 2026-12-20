@@ -1,12 +1,17 @@
 const chai = require("chai");
 const chaiHttp = require("chai-http");
 const server = require("../app");
+const fakeRedsky = require("./support/fakeRedsky");
 
 chai.should();
 chai.use(chaiHttp);
 
 //Testing product API
 describe("API", () => {
+  // answer product lookups locally instead of calling Target's API live
+  before(() => fakeRedsky.install());
+  after(() => fakeRedsky.uninstall());
+
   describe("GET Product Info", () => {
     it("GET valid product", (done) => {
       chai
